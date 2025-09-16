@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Listings</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <style>
+        :root{
+            --accent-1: #0d6efd;
+            --accent-2: #6c63ff;
+        }
+        body{
+            background: linear-gradient(180deg,#f8fafc 0%, #ffffff 40%);
+            min-height:100vh;
+            color:#222;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+        .hero{
+            background: linear-gradient(90deg,var(--accent-1), var(--accent-2));
+            color:#fff;
+            padding:2rem 1rem;
+            border-radius:.5rem;
+            margin-top:1.5rem;
+            box-shadow: 0 6px 20px rgba(12, 15, 25, 0.08);
+        }
+        .hero h1{ margin:0; font-weight:600; letter-spacing:.2px; }
+        .hero p{ margin:0.25rem 0 0; opacity:.95; }
+
+        .card-list .card{
+            transition: transform .18s ease, box-shadow .18s ease;
+            cursor: pointer;
+            border: 0;
+            border-radius:.6rem;
+        }
+        .card-list .card:hover{
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(13, 18, 30, .10);
+        }
+        .card-img-top{
+            object-fit: cover;
+            height:140px;
+            border-top-left-radius:.6rem;
+            border-top-right-radius:.6rem;
+        }
+        .card-body .meta{
+            font-size:.85rem;
+            color:#6b7280;
+        }
+        .truncate-2{
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .create-btn{
+            min-width:180px;
+        }
+        .badges .badge{ margin-left:.25rem; }
+        footer{ margin-top:3rem; padding:1rem 0; color:#6b7280; font-size:.9rem; text-align:center; }
+        @media (max-width:575px){ .hero{ padding:1rem } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <%= success %>
+        <div class="d-flex justify-content-between align-items-center mt-4">
+            <div class="hero w-100 me-3">
+                <h1>All Listings</h1>
+                <p class="mb-0">Browse available listings or create a new one.</p>
+            </div>
+            <div class="d-none d-md-block">
+                <a href="/listings/new" class="btn btn-light create-btn shadow-sm">Create New Listing</a>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-3 mb-3 align-items-center">
+            <form class="w-100" action="/listings" method="get">
+                <div class="input-group">
+                    <input type="search" name="q" class="form-control" placeholder="Search listings (title, location)..." aria-label="Search listings">
+                    <button class="btn btn-outline-secondary" type="submit">Search</button>
+                </div>
+            </form>
+            <div class="d-md-none">
+                <a href="/listings/new" class="btn btn-primary">New</a>
+            </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 card-list">
+            <% for(let listItem of allListings) { %>
+                <div class="col">
+                    <a href="/listings/<%= listItem._id %>" class="text-decoration-none text-reset">
+                        <div class="card h-100">
+                            <img
+                                src="<%= listItem.image.url%>"
+                                class="card-img-top"
+                                alt="<%= listItem.title %>">
+                            <div class="card-body">
+                                <h5 class="card-title mb-1"><%= listItem.title %></h5>
+                                <div class="meta mb-2">
+                                    <% if(listItem.location) { %><span class="me-1"><i class="bi bi-geo-alt"></i> <%= listItem.location %></span><% } %>
+                                    <% if(listItem.price) { %><span class="badge bg-success">$<%= listItem.price %></span><% } %>
+                                </div>
+                                <p class="card-text truncate-2 text-muted">
+                                    <%= listItem.description ? listItem.description : 'No description available.' %>
+                                </p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 d-flex justify-content-between align-items-center">
+                                <small class="text-muted">View details</small>
+                                <div class="badges">
+                                    <% if(listItem.tags && listItem.tags.length){ %>
+                                        <% listItem.tags.slice(0,2).forEach(function(t){ %>
+                                            <span class="badge bg-secondary"><%= t %></span>
+                                        <% }) %>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            <% } %>
+        </div>
+
+        <% if(!allListings || allListings.length === 0){ %>
+            <div class="alert alert-info mt-4">No listings found. <a href="/listings/new">Create the first listing</a>.</div>
+        <% } %>
+
+        <footer>
+            Wanderlust • Listings — tidy, responsive, and easy to scan.
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <!-- Optional: include Bootstrap icons if you want the small geo icon used above -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</body>
+</html>

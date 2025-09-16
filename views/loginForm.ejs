@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up — Roam And Stay</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --card-bg: rgba(255, 255, 255, 0.85);
+        --accent: #4f46e5; /* indigo-600 */
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Helvetica Neue",
+          Arial;
+        background: linear-gradient(
+          135deg,
+          #eef2ff 0%,
+          #fef3c7 50%,
+          #ecfeff 100%
+        );
+        margin: 0;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .page-wrap {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+
+      .signup-card {
+        width: 100%;
+        max-width: 520px;
+        background: var(--card-bg);
+        border-radius: 14px;
+        box-shadow: 0 8px 30px rgba(30, 41, 59, 0.12);
+        padding: 2rem;
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(99, 102, 241, 0.08);
+      }
+
+      .brand {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      .brand .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #6d28d9, #60a5fa);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        box-shadow: 0 6px 18px rgba(79, 70, 229, 0.18);
+      }
+
+      .h-slab {
+        font-weight: 600;
+        color: #0f172a;
+        margin: 0;
+        font-size: 1.25rem;
+        letter-spacing: -0.2px;
+      }
+
+      .muted {
+        color: #475569;
+        font-size: 0.92rem;
+      }
+
+      .form-control:focus {
+        border-color: rgba(79, 70, 229, 0.9);
+        box-shadow: 0 0 0 0.15rem rgba(99, 102, 241, 0.12);
+      }
+
+      .input-group-text {
+        background: transparent;
+        border-right: 0;
+      }
+
+      .form-floating > .form-control,
+      .form-floating > .form-control:focus {
+        border-radius: 0.5rem;
+      }
+
+      .btn-primary {
+        background: linear-gradient(90deg, var(--accent), #06b6d4);
+        border: 0;
+        padding: 0.65rem 1.05rem;
+        font-weight: 600;
+        box-shadow: 0 8px 20px rgba(99, 102, 241, 0.12);
+        border-radius: 0.65rem;
+      }
+
+      .small-muted {
+        font-size: 0.85rem;
+        color: #64748b;
+      }
+
+      /* responsive tweaks */
+      @media (max-width: 420px) {
+        .signup-card {
+          padding: 1.25rem;
+          border-radius: 12px;
+        }
+        .h-slab {
+          font-size: 1.1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-wrap">
+      <main class="signup-card">
+        <div class="brand">
+          <div class="logo">R</div>
+          <div>
+            <p class="h-slab">Roam And Stay</p>
+            <p class="muted mb-0">
+              Create your account to discover trips & stays
+            </p>
+          </div>
+        </div>
+
+        <form
+          action="/user/login"
+          method="POST"
+          class="needs-validation"
+          novalidate
+        >
+          <div class="mb-3">
+            <label for="username" class="form-label small-muted"
+              >Username</label
+            >
+            <input
+              type="text"
+              class="form-control"
+              id="username"
+              name="username"
+              placeholder="e.g. wanderer23"
+              required
+            />
+            <div class="invalid-feedback">Please enter a username.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label small-muted"
+              >Password</label
+            >
+            <div class="input-group">
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                name="password"
+                placeholder="Choose a strong password"
+                required
+              />
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                id="togglePassword"
+                aria-label="Toggle password"
+              >
+                Show
+              </button>
+              <div class="invalid-feedback">Please provide a password.</div>
+            </div>
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary">Log In</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <!-- Bootstrap JS bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Bootstrap custom validation
+      (function () {
+        "use strict";
+        const forms = document.querySelectorAll(".needs-validation");
+        Array.from(forms).forEach(function (form) {
+          form.addEventListener(
+            "submit",
+            function (event) {
+              if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+              }
+              form.classList.add("was-validated");
+            },
+            false
+          );
+        });
+      })();
+
+      // Toggle password visibility
+      (function () {
+        const pw = document.getElementById("password");
+        const btn = document.getElementById("togglePassword");
+        btn.addEventListener("click", function () {
+          if (pw.type === "password") {
+            pw.type = "text";
+            btn.textContent = "Hide";
+          } else {
+            pw.type = "password";
+            btn.textContent = "Show";
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
